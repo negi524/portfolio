@@ -1,0 +1,81 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+// 静的出力では、どの slug のページを生成するかをビルド時に列挙する必要がある
+// コレクションの全エントリから 1 ページずつ作る（params.slug が URL の [slug] に入る）
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+
+// Markdown 本文を HTML に変換し、<Content /> コンポーネントとして受け取る
+const { Content } = await render(entry);
+
+const listHref = `${import.meta.env.BASE_URL}/projects/`;
+---
+
+<BaseLayout>
+  <article class="mx-auto max-w-3xl">
+    <a
+      href={listHref}
+      class="mb-8 inline-block text-sm text-gray-500 underline-offset-4 hover:text-gray-900 hover:underline"
+    >
+      &larr; Projects
+    </a>
+
+    <header class="mb-10">
+      <p class="mb-2 text-sm text-gray-500">{data.term}</p>
+      <h1
+        class="mb-4 text-2xl font-semibold tracking-tight text-gray-900 md:text-3xl"
+      >
+        {data.title}
+      </h1>
+      <p class="mb-6 text-lg leading-relaxed text-gray-600">{data.summary}</p>
+
+      <ul class="flex flex-wrap gap-2">
+        {
+          data.tags.map((tag) => (
+            <li class="border border-gray-200 px-2 py-0.5 text-xs text-gray-600">
+              {tag}
+            </li>
+          ))
+        }
+      </ul>
+    </header>
+
+    {
+      data.thumbnail && (
+        <Image
+          src={data.thumbnail}
+          alt={data.thumbnailAlt ?? ''}
+          width={900}
+          class="mb-10 w-full border border-gray-200"
+        />
+      )
+    }
+
+    <section class="mb-10">
+      <h2 class="mb-3 text-sm font-semibold text-gray-900">Tech Stack</h2>
+      <ul class="flex flex-wrap gap-x-4 gap-y-1 text-base text-gray-700">
+        {data.techStack.map((tech) => <li>{tech}</li>)}
+      </ul>
+    </section>
+
+    {
+      /* 本文（Markdown）。Tailwind の preflight で見出し・リストの装飾が消えているため、子要素に指定する */
+    }
+    <div
+      class="text-base leading-relaxed text-gray-700 [&_blockquote]:mt-8 [&_blockquote]:border-l-2 [&_blockquote]:border-gray-300 [&_blockquote]:pl-4 [&_blockquote]:text-sm [&_blockquote]:text-gray-500 [&_h2]:mt-10 [&_h2]:mb-3 [&_h2]:border-b [&_h2]:border-gray-100 [&_h2]:pb-2 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-gray-900 [&_li]:mt-1 [&_p]:mt-3 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-6"
+    >
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
