@@ -53,12 +53,17 @@ const listHref = `${import.meta.env.BASE_URL}/projects/`;
 
     {
       data.thumbnail && (
-        <Image
-          src={data.thumbnail}
-          alt={data.thumbnailAlt ?? ''}
-          width={900}
-          class="mb-10 w-full border border-gray-200"
-        />
+        <div
+          class="mb-10 border border-gray-200"
+          transition:name={`project-thumbnail-${entry.id}`}
+        >
+          <Image
+            src={data.thumbnail}
+            alt={data.thumbnailAlt ?? ''}
+            width={900}
+            class="w-full"
+          />
+        </div>
       )
     }
 
