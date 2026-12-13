@@ -29,7 +29,11 @@ const projects = await getCollection('projects');
               class="group block h-full border border-gray-200 bg-white shadow-sm transition-colors hover:border-gray-400"
             >
               {/* サムネイル（任意項目）。無い場合は同じ縦横比の空枠にして、カードの高さを揃える */}
-              <div class="aspect-1200/630 bg-gray-100">
+              {/* 詳細ページの同名要素へモーフィングする。名前はページ内で一意にする必要があるため id を含める */}
+              <div
+                class="aspect-1200/630 bg-gray-100"
+                transition:name={`project-thumbnail-${id}`}
+              >
                 {data.thumbnail && (
                   <Image
                     src={data.thumbnail}
