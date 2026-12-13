@@ -88,7 +88,7 @@ pnpm astro add        # Astro インテグレーションを追加
 - `.github/workflows/pull_request.yml`（`main` 向け PR）:
   - `build_check`: `pnpm lint` → `pnpm format:check` → `pnpm build`
   - `tag_check`: `package.json` の `version` が未使用のタグであることを確認。リリース相当の変更では `version` を上げる（`pnpm version minor --no-git-tag-version` など）
-- Node.js 26.13.1 / pnpm 10.28.0 に固定（`package.json` の `engines`・`mise.toml`・CI の matrix を揃えて更新する）
+- Node.js 26.15.0 / pnpm 10.28.0 に固定（`package.json` の `engines`・`mise.toml`・CI の matrix を揃えて更新する）
 
 ## デザインシステム
 
