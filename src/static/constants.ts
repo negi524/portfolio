@@ -1,9 +1,4 @@
-import type { Experience, NavItem } from '../types';
-
-export const NAV_ITEMS: NavItem[] = [
-  { label: 'Home', path: '/' },
-  { label: 'Skills', path: '/skills/' },
-];
+import type { Experience } from '../types';
 
 export type Skill =
   | 'HTML'
