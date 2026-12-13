@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
 ---
 
@@ -15,6 +16,7 @@ import '../styles/global.css';
     <meta name="generator" content={Astro.generator} />
     <meta name="robots" content="none" />
     <title>Portfolio</title>
+    <ClientRouter />
   </head>
   <body>
     <slot />
