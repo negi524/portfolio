@@ -10,7 +10,7 @@
 - [astro-icon](https://github.com/natemoo-re/astro-icon) + `@iconify-json/mdi`
 - TypeScript（`astro/tsconfigs/strict`）
 - ESLint（flat config）/ Prettier
-- パッケージマネージャー: pnpm 10.28.0 / Node.js 26.13.1（`mise.toml` で管理）
+- パッケージマネージャー: pnpm 10.28.0 / Node.js 26.15.0（`mise.toml` で管理）
 
 ## ページ構成
 
