@@ -3,16 +3,16 @@ import { Icon } from 'astro-icon/components';
 import Layout from '../layouts/Layout.astro';
 import { NAV_ITEMS } from '../static/constants';
 
-// 末尾スラッシュの有無（/portfolio/skills と /portfolio/skills/）を無視して比較する
-const normalize = (path: string) => path.replace(/\/+$/, '') || '/';
-const currentPath = normalize(Astro.url.pathname);
+// URL は末尾スラッシュありで統一する（例: /portfolio/skills/）
+// ビルド時はトップのみ末尾スラッシュなし（/portfolio）で渡されるため揃える
+const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
 
 const navLinks = NAV_ITEMS.map((item) => {
   const href = `${import.meta.env.BASE_URL}${item.path}`;
   return {
     label: item.label,
     href,
-    isCurrent: normalize(href) === currentPath,
+    isCurrent: href === currentPath,
   };
 });
 ---
@@ -29,7 +29,7 @@ const navLinks = NAV_ITEMS.map((item) => {
         class="mx-auto flex h-16 max-w-5xl items-center justify-between px-6"
       >
         <a
-          href={`${import.meta.env.BASE_URL}`}
+          href={`${import.meta.env.BASE_URL}/`}
           class="text-lg font-semibold tracking-tight text-gray-900"
         >
           negi524
