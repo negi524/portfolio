@@ -51,7 +51,7 @@ pnpm astro add        # Astro インテグレーションを追加
 **実装時の注意**: カテゴリ整理が前提。視覚的に分かりやすい構造が必要
 
 ### 未実装（将来構想）
-`/projects`（プロジェクト一覧・タグフィルタ）と `/projects/[slug]`（詳細ページ、`getStaticPaths` で静的生成）は未実装です。`src/types.ts` に `Project` 型のみ定義済みで、データ（`PROJECTS_DATA` 等）は `constants.ts` にありません。実装する場合は `NAV_ITEMS` への追加も必要です。
+`/projects`（プロジェクト一覧・タグフィルタ）と `/projects/[slug]`（詳細ページ、`getStaticPaths` で静的生成）は未実装です。`src/types.ts` に `Project` 型のみ定義済みで、データ（`PROJECTS_DATA` 等）は `constants.ts` にありません。実装する場合は `BaseLayout.astro` のナビ（直書き）への追加も必要です。
 
 ## アーキテクチャ
 
@@ -71,8 +71,8 @@ pnpm astro add        # Astro インテグレーションを追加
 - グローバル CSS は `src/styles/global.css`（`@import "tailwindcss";` のみ）
 
 ### データ管理
-- `src/static/constants.ts`: `NAV_ITEMS`、`SKILLS_DATA`（`Skill` ユニオン型でスキル名を制約）、`EXPERIENCE_DATA`
-- `src/types.ts`: `Project` / `Experience` / `NavItem` の型定義
+- `src/static/constants.ts`: `SKILLS_DATA`（`Skill` ユニオン型でスキル名を制約）、`EXPERIENCE_DATA`
+- `src/types.ts`: `Project` / `Experience` の型定義
 
 ### TypeScript 設定
 - Astro の **strict プリセット**を使用（`astro/tsconfigs/strict`）

@@ -19,8 +19,3 @@ export interface Experience {
   title: string;
   description: string[];
 }
-
-export interface NavItem {
-  label: string;
-  path: string;
-}
