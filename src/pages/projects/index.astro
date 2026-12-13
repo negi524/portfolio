@@ -1,0 +1,65 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import SectionHeader from '../../components/SectionHeader.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+// コレクションの全エントリを取得する。戻り値の型は content.config.ts のスキーマから推論される
+// glob ローダーの返す順序は保証されないため、id で並べてビルド結果を安定させる
+// const projects = (await getCollection('projects')).sort((a, b) =>
+//   a.id.localeCompare(b.id)
+// );
+
+const projects = await getCollection('projects');
+---
+
+<BaseLayout>
+  <div>
+    <SectionHeader
+      title="Projects"
+      subtitle="これまでに携わったプロジェクトの一覧です。"
+    />
+
+    <ul class="grid grid-cols-1 gap-8 md:grid-cols-2">
+      {
+        projects.map(({ id, data }) => (
+          <li>
+            <a
+              href={`${import.meta.env.BASE_URL}/projects/${id}/`}
+              class="group block h-full border border-gray-200 bg-white shadow-sm transition-colors hover:border-gray-400"
+            >
+              {/* サムネイル（任意項目）。無い場合は同じ縦横比の空枠にして、カードの高さを揃える */}
+              <div class="aspect-1200/630 bg-gray-100">
+                {data.thumbnail && (
+                  <Image
+                    src={data.thumbnail}
+                    alt={data.thumbnailAlt ?? ''}
+                    width={600}
+                    class="h-full w-full object-cover"
+                  />
+                )}
+              </div>
+
+              <div class="p-8">
+                <p class="mb-2 text-sm text-gray-500">{data.term}</p>
+                <h3 class="mb-3 text-lg font-semibold text-gray-900 group-hover:underline">
+                  {data.title}
+                </h3>
+                <p class="mb-4 text-base leading-relaxed text-gray-600">
+                  {data.summary}
+                </p>
+                <ul class="flex flex-wrap gap-2">
+                  {data.tags.map((tag) => (
+                    <li class="border border-gray-200 px-2 py-0.5 text-xs text-gray-600">
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</BaseLayout>
